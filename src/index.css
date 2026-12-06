@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --ground: #0e0f11;
+  --surface: #16181c;
+  --surface-raised: #1d2026;
+  --ink: #f2efe9;
+  --muted: #9699a0;
+  --line: rgba(242, 239, 233, 0.13);
+  --accent: #ff4d00;
+  --accent-ink: #0e0f11;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --curtain: #ff4d00;
+}
+
+@layer base {
+  html {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: 'Big Shoulders Display', Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.86;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.6rem 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Subtle architectural gridlines */
+.bg-kennel-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 239, 233, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 239, 233, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Motion reveals gated on html.motion (never hides content under reduced motion or no-JS) */
+html.motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+/* Hover Treatment 1: Inner-text roll for primary buttons & CTAs */
+.roll {
+  display: inline-grid;
+  overflow: clip;
+  vertical-align: middle;
+}
+.roll > span {
+  grid-area: 1 / 1;
+  transition: translate 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.roll > span + span {
+  translate: 0 110%;
+}
+@media (hover: hover) {
+  .group:hover .roll > span,
+  .roll:hover > span {
+    translate: 0 -110%;
+  }
+  .group:hover .roll > span + span,
+  .roll:hover > span + span {
+    translate: 0 0;
+  }
+}
+.group:focus-visible .roll > span,
+.roll:focus-visible > span {
+  translate: 0 -110%;
+}
+.group:focus-visible .roll > span + span,
+.roll:focus-visible > span + span {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll > span {
+    transition: none;
+    translate: none !important;
+  }
+  .roll > span + span {
+    visibility: hidden;
+  }
+}
+
+/* Hover Treatment 2: Underline draw for nav links */
+.draw-link {
+  background: linear-gradient(var(--accent) 0 0) left bottom / 0% 2px no-repeat;
+  transition: background-size 0.38s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+}
+@media (hover: hover) {
+  .draw-link:hover {
+    background-size: 100% 2px;
+    color: var(--ink);
+  }
+}
+.draw-link:focus-visible,
+.draw-link[aria-current='page'] {
+  background-size: 100% 2px;
+  color: var(--ink);
+}
+
+/* Hover Treatment 3: Safety-orange flood button */
+.flood-btn {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+.flood-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .flood-btn:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  .flood-btn:hover::before {
+    transform: scaleX(1);
+  }
+}
+.flood-btn:focus-visible {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.flood-btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-link,
+  .flood-btn,
+  .flood-btn::before {
+    transition: none;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d35;
+  border-radius: 2px;
+}

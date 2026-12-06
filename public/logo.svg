@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="8" fill="#0E0F11" />
+  <!-- Octagonal collar/shackle C-frame -->
+  <path
+    d="M84 46V38L72 26H46L34 38V90L46 102H72L84 90V82"
+    stroke="#F2EFE9"
+    stroke-width="14"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <!-- Diagonal safety-orange leash slash -->
+  <path
+    d="M28 100L100 28"
+    stroke="#FF4D00"
+    stroke-width="12"
+    stroke-linecap="square"
+  />
+</svg>
